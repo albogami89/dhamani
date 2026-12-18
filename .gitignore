@@ -1,0 +1,13 @@
+.env
+**/.venv/
+**/__pycache__/
+*.py[cod]
+backend/dhamani.db
+backend/app/uploads/**
+!backend/app/uploads/.gitkeep
+mobile/.dart_tool/
+mobile/build/
+mobile/.packages
+mobile/android/.gradle/
+mobile/ios/Pods/
+.DS_Store

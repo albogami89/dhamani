@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: dhamani-platform
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    healthCheckPath: /api/health
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeploy: true
+    disk:
+      name: dhamani-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DHAMANI_ENV
+        value: production
+      - key: DHAMANI_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:////var/data/dhamani.db
+      - key: DHAMANI_INVOICE_DIR
+        value: /var/data/invoices
